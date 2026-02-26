@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Small Thing 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffd6ec);
+}
+
+.card {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    transition: 0.4s ease;
+}
+
+.task {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ffb3d9;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #ff99cc;
+    transform: scale(1.05);
+}
+
+.disclaimer {
+    font-size: 12px;
+    margin-top: 30px;
+    opacity: 0.6;
+}
+
+.hidden {
+    display: none;
+}
+
+svg {
+    margin-top: 30px;
+    width: 120px;
+    height: 120px;
+}
+
+.grow {
+    animation: grow 2s ease forwards;
+}
+
+@keyframes grow {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="task" id="taskText"></div>
+    <button onclick="completeTask()" id="doneBtn">I am doneeeee</button>
+
+    <div id="reward" class="hidden">
+        <svg viewBox="0 0 100 100" id="plantSVG"></svg>
+        <div class="message" id="rewardMessage"></div>
+    </div>
+
+    <div class="disclaimer">
+        If you falsely press the button, the only person affected is you.
+    </div>
+</div>
+
+<script>
+
+const tasks = [
+"Take a 10-minute walk without your phone. Yes, the world will survive.",
+"Write down one thought that keeps repeating in your head and leave it on paper.",
+"Send a genuine I appreciate you message to someone without adding anything else.",
+"Do one task you have been avoiding for less than 20 minutes.",
+"Notice one thing that drained your energy this week and name it.",
+"Create something small. A doodle, a playlist, or even a weird note.",
+"Spend 15 minutes outlining one small step toward something future-you would be proud of."
+];
+
+const startDateKey = "startDate";
+const completionKey = "completedDays";
+
+if (!localStorage.getItem(startDateKey)) {
+    localStorage.setItem(startDateKey, new Date().toISOString());
+}
+
+const startDate = new Date(localStorage.getItem(startDateKey));
+const today = new Date();
+const diffTime = today - startDate;
+const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+const taskIndex = diffDays % 7;
+document.getElementById("taskText").innerText = tasks[taskIndex];
+
+function completeTask() {
+    document.getElementById("doneBtn").classList.add("hidden");
+    document.getElementById("taskText").classList.add("hidden");
+
+    const reward = document.getElementById("reward");
+    reward.classList.remove("hidden");
+
+    const svg = document.getElementById("plantSVG");
+
+    if (diffDays < 7) {
+        svg.innerHTML = `
+            <circle cx="50" cy="80" r="5" fill="#8B5E3C" class="grow"/>
+            <rect x="47" y="50" width="6" height="30" fill="#4CAF50" class="grow"/>
+            <circle cx="50" cy="40" r="15" fill="#388E3C" class="grow"/>
+            <circle cx="65" cy="35" r="5" fill="red" class="grow"/>
+        `;
+        document.getElementById("rewardMessage").innerText =
+        "couldn't afford the iphone apple, but you deserve this 🫶";
+    } else {
+        svg.innerHTML = `
+            <circle cx="50" cy="85" r="5" fill="#8B5E3C" class="grow"/>
+            <rect x="48" y="55" width="4" height="30" fill="#4CAF50" class="grow"/>
+            <circle cx="40" cy="55" r="10" fill="#66BB6A" class="grow"/>
+            <circle cx="60" cy="50" r="12" fill="#66BB6A" class="grow"/>
+        `;
+        document.getElementById("rewardMessage").innerText =
+        "You are quietly building something strong.";
+    }
+}
+
+</script>
+
+</body>
+</html>
